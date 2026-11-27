@@ -73,3 +73,46 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #00
 }
 @media(max-width:380px){header .brand{width:120px;flex-basis:120px}header .small{padding:8px;gap:5px;margin-right:4px}.hero .eyebrow{letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* V9 — sete regiões, rotas conectadas e mapa livre do texto */
+.hero{display:grid;grid-template-columns:minmax(360px,.88fr) minmax(0,1.5fr);align-items:center;column-gap:24px;row-gap:22px;padding:58px 4% 0 7%;min-height:690px;background:#061E32}
+.hero:after{inset:0;z-index:1;background:linear-gradient(90deg,#061E3266 0%,#061E322e 48%,#061E321a 100%);pointer-events:none}
+.hero-inner{grid-column:1;grid-row:1;width:100%;max-width:none;padding:0 0 26px;z-index:2;min-width:0}
+.hero h1{font-size:clamp(44px,3.7vw,60px);line-height:1.12}
+.hero .intro{max-width:450px}.hero .button{gap:18px;font-size:14px}
+.hero-map{position:relative;inset:auto;grid-column:2;grid-row:1;width:100%;height:auto;transform:none;margin:0;z-index:0;min-width:0}
+.hero-map .map-visual{overflow:visible}
+.hero-map svg{position:static;inset:auto;display:block;width:100%;height:auto;aspect-ratio:1760/700;min-width:0;max-width:100%;overflow:visible}
+.hero-map-controls{position:relative;inset:auto;grid-column:2;grid-row:2;justify-content:flex-end;margin:0;z-index:4}
+.hero-bottom{position:relative;inset:auto;grid-column:1/-1;grid-row:3;margin:0;padding:22px 0;align-self:end}
+.hero-map-legend{display:none}
+@media(min-width:1600px){.hero{min-height:740px;padding-top:64px}.hero-inner{padding-top:0;padding-bottom:26px}.hero h1{font-size:60px}}
+@media(max-width:1100px){
+ .hero{grid-template-columns:minmax(0,1fr);padding:38px 6% 0;min-height:0;row-gap:18px}
+ .hero-inner{grid-column:1;grid-row:1;padding:0;width:100%;max-width:700px}
+ .hero h1{font-size:51px}.hero .intro{max-width:540px}
+ .hero-map{grid-column:1;grid-row:2;width:100%;height:auto;inset:auto}
+ .hero-map-controls{grid-column:1;grid-row:3;inset:auto}
+ .hero-bottom{grid-column:1;grid-row:4;inset:auto;margin:0}
+ .hero-map-legend{display:flex;list-style:none;flex-wrap:wrap;gap:8px 16px;margin:16px 0 0;padding:0;color:#c8d8dc;font-size:12px;line-height:1.6}
+ .hero-map-legend li:before{content:'•';color:#8fd4ae;margin-right:6px}
+}
+@media(max-width:700px){
+ .hero{padding:30px 6% 0;row-gap:16px;display:grid;min-height:0}
+ .hero-inner{padding:0}.hero h1{font-size:clamp(36px,10.4vw,43px);margin:22px 0}
+ .hero .intro{max-width:none}.hero .button{font-size:13px;gap:12px}
+ .hero-map{position:relative;inset:auto;margin:0;transform:none;width:100%;height:auto}
+ .hero-map svg{position:static;inset:auto;width:100%;height:auto;min-width:0}
+ .pi-region-label{display:none}
+ .hero-map-legend{gap:6px 12px;font-size:12px;margin-top:12px}
+ .hero-map-controls{position:relative;inset:auto;margin:0;padding:0}
+ .hero-bottom{position:relative;inset:auto;margin:0;padding:16px 0}
+}
+
+@media(max-width:700px){.hero-map .pi-marker-body{transform:scale(1.5);transform-origin:0 0}}
+
+/* V10 — área de leitura integrada ao fundo, sem desenho sob o texto */
+.hero-inner{isolation:isolate;background:#061E32}
+.hero-inner:before{content:'';position:absolute;inset:-24px -18px -24px -7vw;z-index:-1;background:linear-gradient(90deg,#061E32 0%,#061E32 92%,#061E3200 100%);pointer-events:none}
+@media(min-width:1101px){.hero{column-gap:36px}.hero-inner{padding-right:4px}}
+@media(max-width:1100px){.hero-inner:before{inset:-16px -12px -8px -6vw}.hero{row-gap:24px}}
