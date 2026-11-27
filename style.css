@@ -116,3 +116,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #00
 .hero-inner:before{content:'';position:absolute;inset:-24px -18px -24px -7vw;z-index:-1;background:linear-gradient(90deg,#061E32 0%,#061E32 92%,#061E3200 100%);pointer-events:none}
 @media(min-width:1101px){.hero{column-gap:36px}.hero-inner{padding-right:4px}}
 @media(max-width:1100px){.hero-inner:before{inset:-16px -12px -8px -6vw}.hero{row-gap:24px}}
+
+/* V11 — escala imersiva do mapa, com área protegida para leitura */
+@media(min-width:1101px){
+ .hero{display:block;position:relative;min-height:710px;padding:50px 4% 88px 5%;overflow:hidden}
+ .hero-inner{width:430px;max-width:36%;padding:0 0 30px;background:transparent;position:relative;z-index:2}
+ .hero h1{font-size:clamp(44px,3.7vw,60px)}
+ .hero-inner:before{inset:-50px -36px -46px -5vw;background:linear-gradient(90deg,#061E32 0%,#061E32fa 66%,#061E32bf 86%,#061E3200 100%)}
+ .hero-map{position:absolute;left:20%;right:auto;top:45%;width:86%;height:auto;transform:translateY(-50%);margin:0;z-index:0}
+ .hero-map svg{width:100%;height:auto;max-width:none;position:static;aspect-ratio:1760/700}
+ .hero:after{background:linear-gradient(90deg,#061E321a 0%,#061E3215 42%,#061E3208 100%)}
+ .hero-map-controls{position:absolute;right:4%;bottom:89px;left:auto;top:auto;z-index:4}
+ .hero-bottom{position:absolute;left:5%;right:4%;bottom:0;padding:22px 0;margin:0}
+}
+@media(min-width:1600px){.hero{min-height:760px;padding-top:58px}.hero-inner{width:510px;max-width:35%;padding-top:0}.hero h1{font-size:60px}.hero-map{width:88%;left:18%;top:46%}}
